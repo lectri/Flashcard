@@ -87,15 +87,19 @@ const FlashcardCreator = () => {
     return (
         <>
         <div className={Styles['creator']}>
+            <div className={Styles['title-desc-container']}>
+                <p>Title</p>
                 <input id="creator-title" type="text" className={Styles['title-desc']}
-                placeholder="Set title" value={title} onChange={(e) => setTitle(e.target.value)}></input>
+                placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)}></input>
+                <p>Description</p>
                 <input id="creator-description" type="text" className={Styles['title-desc']}
-                placeholder="Set Description" value={description} onChange={(e) => {setDescription(e.target.value)}}></input>
+                placeholder="Description" value={description} onChange={(e) => {setDescription(e.target.value)}}></input>
+            </div>
 
-                <div className={ButtonStyles['button-row']}>
+            <div className={ButtonStyles['button-row']}>
                     <Button label="Save" onClick={onSave}/>
-                </div>
-
+            </div>
+            
             <div className={Styles['cards']}>
             <DndContext
             sensors={sensors} 

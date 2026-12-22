@@ -1,14 +1,16 @@
 .card-widget {
-    width: 800px;
+    width: 900px;
     margin: auto;
     margin-bottom: 10px;
-    background-color: var(--accent2);
+    background-color: var(--card-color);
     padding: 0.5em;
     border-radius: 5px;
 
     font-size: 0.5em;
 
     touch-action: none;
+
+
 }
 
 .card-widget textarea {
@@ -24,15 +26,19 @@
     resize: none;
     overflow: visible;
     field-sizing: content;
-    width: 100%;
+    width: 98%;
 
-    font-size: 1em;
+    font-size: 1.25em;
+    transition: border-bottom-color 0.25s ease-in;
+    margin: auto 0;
+
+    padding-left: 5px;
+    padding-bottom: 3px;
 }
 
 .card-widget textarea:focus {
     outline: none;
-    box-shadow: none;
-    border-bottom-color: white;
+    border-bottom-color: var(--accent1);
 }
 
 .delete-button {
@@ -62,6 +68,7 @@
 .top-row p {
     font-size: 16px;
     margin-left: 0;
+    font-weight: bold;
 }
 
 .drag-handle {

@@ -6,22 +6,21 @@
 }
 
 .title-desc  {
-    margin-top: 15px;
-    background-color: gray;
+    margin: 15px 0px;
+    background-color: inherit;
     color: white;
     box-shadow: none;
-
-    border-color: white;
-
+    border: 1px solid var(--secondary-color);
     resize: none;
     overflow: visible;
     field-sizing: content;
-    width: 50%;
-
     font-size: 0.75em;
-
-    height: 50%;
+    font-family: var(--large-font-family);
     display: inherit;
+}
+
+.title-desc::placeholder {
+    color: var(--text-description-color);
 }
 
 .buttonRow {
@@ -30,4 +29,43 @@
 
 .cards {
     padding-top: 15px;
+}
+
+.title-desc-container {
+    display: inherit;
+    justify-content: inherit;
+    align-items: inherit;
+    flex-direction: inherit;
+    background-color: var(--secondary-color);
+    border-radius: 15px;
+    min-width: 480px;
+    max-width: 600px;
+}
+
+.title-desc-container p {
+    text-align: left;
+    justify-content: left;
+
+    margin: 10px 0 6px 0;
+    color: white;
+    font-size: 0.75em;
+}
+
+
+.title-desc-container input {
+    color: white;
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+    border-bottom: 1px solid darkgray;
+    width: 95%;
+    box-sizing: border-box;
+    font-size: 0.85em;
+    transition: border-bottom-color 0.25s ease-in;
+    padding: 4px 2px;
+}
+
+.title-desc-container input:focus {
+    outline: none;
+    border-bottom-color: var(--background-color);
 }

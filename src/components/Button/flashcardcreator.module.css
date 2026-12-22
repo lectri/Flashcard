@@ -1,21 +1,30 @@
 .button-row button {
-    font-family: inherit;
+    font-family: var(--small-font-family);
+    font-size: .75em;
 
-    background-color: var(--accent1);
+    background-color: var(--accent2);
     color: white;
 
-    border-color: white;
-    border-width: 1px;
+    border: 1px solid white;
     border-radius: 10px;
+    border-radius: 15px;
 
     width: 200px;
     height: 50px;
+
+    margin: auto 10px auto 10px;
 }
 
 .button-row {
     display: flex;
     flex-direction: row;
-    width: 200px;
+    width: 400px;
     padding: 50px;
+    margin: 0;
     justify-content: center;
+}
+
+.button-row button:hover {
+    filter: brightness(0.85);
+    cursor: pointer;
 }

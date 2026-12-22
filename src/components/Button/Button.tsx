@@ -1,15 +1,17 @@
-const Button = ({label, image, imageAlt, onClick} : {label?: string, image?: string, imageAlt?: string, onClick: () => void}) => {
+type ButtonProps = {
+    label?: string,
+    onClick?: () => void,
+    children?: React.ReactNode
+}
 
-    if (image !== undefined) {
-        return (
-            <button onClick={onClick}><img src={image} alt={imageAlt}/></button>
-        );
-    }
+const Button = ({label, onClick, children} : ButtonProps) => {
 
-    
     return (
         <>
-        <button onClick={onClick}>{label}</button>
+        <button onClick={onClick}>
+            {label}
+            {children}
+            </button>
         </>
     );
 }

@@ -1,8 +1,9 @@
 import Styles from './CardWidget.module.css';
-import garbageIcon from '../../assets/garbage.png'
 import Button from '../Button/Button';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { DragHandle } from '@nine-thirty-five/material-symbols-react/outlined';
+import { Delete } from '@nine-thirty-five/material-symbols-react/outlined';
 
 const CardWidget = ({cardId, index, onDelete} : {cardId: number, index: number, onDelete: (id: number) => void }) => {
     const {attributes, listeners, setNodeRef, transform, transition} = useSortable({ id: cardId });
@@ -15,14 +16,15 @@ const CardWidget = ({cardId, index, onDelete} : {cardId: number, index: number, 
         <div ref={setNodeRef}  style={style} className={Styles['card-widget']}>
                 <div className={Styles['top-row']}>
                     <div {...attributes} {...listeners} className={Styles['drag-handle']}>
-                        <svg xmlns="http://w3.org" viewBox="0 0 40 40" width="30" height="30">
-                            <line x1="15" y1="17" x2="25" y2="17" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                            <line x1="15" y1="23" x2="25" y2="23" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                        </svg>
+                        <DragHandle size={32}/>
                     </div>
                     <p>{index}</p>
                     <span className={Styles['delete-button']}>
-                        <Button image={garbageIcon} imageAlt="Delete" onClick={() => onDelete(cardId)}/>
+                        <Button onClick={() => onDelete(cardId)}>
+                            <Delete size={32} color='white'/>
+                        </Button>
+                        
+
                     </span>
                 </div>
 

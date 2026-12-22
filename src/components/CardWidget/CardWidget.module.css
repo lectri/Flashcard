@@ -42,7 +42,7 @@
 }
 
 .delete-button {
-    display: inline-block;
+    opacity: 50%;
 }
 
 .delete-button button {
@@ -52,11 +52,6 @@
 
 .delete-button button:hover {
     cursor: pointer;
-}
-
-.delete-button img {
-    width: 24px;
-    height: 24px;
 }
 
 .top-row {
@@ -72,14 +67,7 @@
 }
 
 .drag-handle {
-    margin: 0;
-    width: 20px;
     opacity: 60%;
-}
-
-.drag-handle svg {
-    margin: 0;
-    padding: 0;
 }
 
 .drag-handle:hover {

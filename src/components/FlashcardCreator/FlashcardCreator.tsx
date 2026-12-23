@@ -82,6 +82,13 @@ const FlashcardCreator = () => {
        setNextId(prevId => prevId + 1);
 
         window.alert('Saved successfully.');
+
+        console.log(cardData);
+    }
+
+    const updateCardField = (cardId: number, field: 'title' | 'definition', value: string) => {
+        // Find matching card ID and update its value
+        setCardData(prev => prev.map(card => card.id === cardId ? {...card, [field]: value}: card));
     }
 
     return (
@@ -108,7 +115,7 @@ const FlashcardCreator = () => {
             modifiers={[restrictToVerticalAxis]}>
                 <SortableContext items={cardData} strategy={verticalListSortingStrategy}>
                 {[...cardData].map(card => (
-                    <CardWidget key={card.id} index={card.index} cardId={card.id} onDelete={deleteCardWidget}/>
+                    <CardWidget key={card.id} card={card} onUpdate={updateCardField} onDelete={deleteCardWidget}/>
             ))}
             </SortableContext>
             </DndContext>

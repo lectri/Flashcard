@@ -71,6 +71,20 @@ const FlashcardCreator = () => {
             return;
         }
 
+        let isEmpty = true;
+
+        for (const card of cardData) {
+            if (card.title.trim() && card.definition.trim()) {
+                isEmpty = false;
+                break;
+            }
+        }
+
+        if (isEmpty) {
+            window.alert('You must have at least one flashcard with a title and definition.');
+            return;
+        }
+
         const newSet = {
             id: nextId,
             title: title,

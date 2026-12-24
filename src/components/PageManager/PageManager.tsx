@@ -12,6 +12,7 @@ const PageManager = () => {
 
     return (
     <> 
+    <SetsProvider>
         <NavBar/>
         
         {/* Home */}
@@ -19,10 +20,10 @@ const PageManager = () => {
 
         {/* Flashcard Creator */}
         {view === "flashcard-creator" && 
-        <SetsProvider>
             <FlashcardCreator/>
-        </SetsProvider>
+
         }
+    </SetsProvider>
     </>
     );
 }

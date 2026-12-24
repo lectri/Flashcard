@@ -1,6 +1,6 @@
 import Button from '../Button/Button';
-import Styles from './newflashcardset.module.css';
-import ButtonStyles from '../Button/newflashcardset.module.css';
+import Styles from './newset.module.css';
+import ButtonStyles from '../Button/newset.module.css';
 
 const NewFlashcardSet = ({onCreateSet}: {onCreateSet: () => void}) => {
     return (

@@ -1,6 +1,6 @@
 import Button from "../Button/Button";
-import Styles from "./FlashcardCreator.module.css";
-import ButtonStyles from "../Button/flashcardcreator.module.css";
+import Styles from "./Creator.module.css";
+import ButtonStyles from "../Button/creator.module.css";
 import CardWidget from "../CardWidget/CardWidget";
 import { SetsContext, type CardData } from "../../context/SetsContext";
 import { useEffect, useState } from "react";
@@ -15,8 +15,8 @@ type FlashcardCreatorProps = {
 }
 
 const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
-    const [ currentCardId, setCurrentCardId ] = useState(3);
-    const [ cardData, setCardData ] = useState<CardData[]>([
+    const [currentCardId, setCurrentCardId] = useState(3);
+    const [cardData, setCardData] = useState<CardData[]>([
         {id: 1, title: '', definition: '', index: 1},
         {id: 2, title: '', definition: '', index: 2},
     ]);
@@ -25,7 +25,7 @@ const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
     const [description, setDescription] = useState('');
 
     const { setsList, setSetsList, nextId, setNextId } = useContext(SetsContext);
-    const [ currentSetId, setCurrentSetId ] = useState<number | null>(givenId ?? null);
+    const [currentSetId, setCurrentSetId] = useState<number | null>(givenId ?? null);
 
     useEffect(() => {
         if (givenId === undefined) return;

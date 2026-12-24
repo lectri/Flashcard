@@ -1,4 +1,4 @@
-import Styles from './flashcardsetpreview.module.css';
+import Styles from './setpreview.module.css';
 
 const FlashcardSetPreview = () => {
     return (

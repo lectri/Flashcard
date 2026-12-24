@@ -1,7 +1,7 @@
 import { useState } from "react";
 import NavBar from "../NavBar/NavBar";
 import Home from "../Home/Home";
-import FlashcardCreator from "../FlashcardCreator/FlashcardCreator";
+import FlashcardCreator from "../Creator/Creator";
 import SetsProvider from "../../context/SetsContext";
 
 // Decides what parts of the website to show, and hides all others

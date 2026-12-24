@@ -15,7 +15,7 @@ export interface FlashcardSet {
 }
 
 interface SetsContextType {
-    setsList: FlashcardSet[] | undefined;
+    setsList: FlashcardSet[],
     setSetsList: React.Dispatch<React.SetStateAction<FlashcardSet[]>>;
     nextId: number;
     setNextId: React.Dispatch<React.SetStateAction<number>>;

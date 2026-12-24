@@ -21,9 +21,10 @@ const FlashcardCreator = () => {
     const [description, setDescription] = useState('');
 
     const { setsList, setSetsList, nextId, setNextId } = useContext(SetsContext);
-
+    const [ currentSetId, setCurrentSetId ] = useState<number | null>(null);
 
     console.log(setsList);
+    console.log(nextId);
     
     const createCardWidget = () =>  {
         setCurrentId(currentId => currentId + 1);
@@ -87,15 +88,32 @@ const FlashcardCreator = () => {
             return;
         }
 
-        const newSet = {
-            id: nextId,
-            title: title,
-            description: description,
-            cards: cardData,
+        // Create entry in sets list
+        if (currentSetId == null) {
+
+            const newSet = {
+                id: nextId,
+                title: title,
+                description: description,
+                cards: cardData,
+            }
+
+            setNextId(prevId => prevId + 1);
+            setCurrentSetId(nextId);
+            setSetsList(prev => [...prev, newSet]);
         }
-        
-        setNextId(prevId => prevId + 1);
-        setSetsList(prev => [...prev, newSet]);
+
+        // Update entry in sets list
+        else {
+            const newSet = {
+                id: currentSetId,
+                title: title,
+                description: description,
+                cards: cardData,
+            }
+
+            setSetsList(prev => prev.map(item => item.id === currentSetId ? newSet : item));
+        }
 
 
         window.alert('Saved successfully.');

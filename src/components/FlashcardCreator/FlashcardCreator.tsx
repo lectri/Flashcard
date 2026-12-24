@@ -2,7 +2,7 @@ import Button from "../Button/Button";
 import Styles from "./FlashcardCreator.module.css";
 import ButtonStyles from "../Button/flashcardcreator.module.css";
 import CardWidget from "../CardWidget/CardWidget";
-import { SetsContext, type CardData, type FlashcardSet } from "../../context/SetsContext";
+import { SetsContext, type CardData } from "../../context/SetsContext";
 import { useEffect, useState } from "react";
 import { useContext } from "react";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
@@ -15,8 +15,8 @@ type FlashcardCreatorProps = {
 }
 
 const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
-    const [currentId, setCurrentId] = useState(3);
-    const [cardData, setCardData] = useState<CardData[]>([
+    const [ currentCardId, setCurrentCardId ] = useState(3);
+    const [ cardData, setCardData ] = useState<CardData[]>([
         {id: 1, title: '', definition: '', index: 1},
         {id: 2, title: '', definition: '', index: 2},
     ]);
@@ -45,7 +45,7 @@ const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
         const maxCardId = existingSet.cards.reduce(
             (max, card) => Math.max(max, card.id), 0);
 
-        setCurrentId(maxCardId + 1);
+        setCurrentCardId (maxCardId + 1);
 
 
     }, [givenId, setsList])
@@ -54,9 +54,9 @@ const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
     console.log(nextId);
     
     const createCardWidget = () =>  {
-        setCurrentId(currentId => currentId + 1);
+        setCurrentCardId (currentCardId => currentCardId + 1);
 
-        let newCard = {id: currentId, title: '', definition: '', index: cardData.length + 1};
+        let newCard = {id: currentCardId, title: '', definition: '', index: cardData.length + 1};
         setCardData([...cardData, newCard]);
     }
     

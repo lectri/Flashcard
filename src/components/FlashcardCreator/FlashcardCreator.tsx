@@ -2,15 +2,19 @@ import Button from "../Button/Button";
 import Styles from "./FlashcardCreator.module.css";
 import ButtonStyles from "../Button/flashcardcreator.module.css";
 import CardWidget from "../CardWidget/CardWidget";
-import { SetsContext, type CardData } from "../../context/SetsContext";
-import { useState } from "react";
+import { SetsContext, type CardData, type FlashcardSet } from "../../context/SetsContext";
+import { useEffect, useState } from "react";
 import { useContext } from "react";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { closestCorners, DndContext, KeyboardSensor, PointerSensor, 
     TouchSensor, useSensor, useSensors, type DragEndEvent, type UniqueIdentifier } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 
-const FlashcardCreator = () => {
+type FlashcardCreatorProps = {
+    givenId?: number
+}
+
+const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
     const [currentId, setCurrentId] = useState(3);
     const [cardData, setCardData] = useState<CardData[]>([
         {id: 1, title: '', definition: '', index: 1},
@@ -21,7 +25,30 @@ const FlashcardCreator = () => {
     const [description, setDescription] = useState('');
 
     const { setsList, setSetsList, nextId, setNextId } = useContext(SetsContext);
-    const [ currentSetId, setCurrentSetId ] = useState<number | null>(null);
+    const [ currentSetId, setCurrentSetId ] = useState<number | null>(givenId ?? null);
+
+    useEffect(() => {
+        if (givenId === undefined) return;
+
+        const existingSet = setsList.find(set => set.id === givenId);
+        if (!existingSet) {
+            console.error('ERROR: Set not found! ID: ' + givenId);
+            window.alert('There was an error loading this flashcard set.');
+            return;
+        }
+
+        setTitle(existingSet.title);
+        setDescription(existingSet.description);
+        setCardData(existingSet.cards);
+        setCurrentSetId(existingSet.id);
+
+        const maxCardId = existingSet.cards.reduce(
+            (max, card) => Math.max(max, card.id), 0);
+
+        setCurrentId(maxCardId + 1);
+
+
+    }, [givenId, setsList])
 
     console.log(setsList);
     console.log(nextId);

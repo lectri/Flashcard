@@ -205,7 +205,7 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
             collisionDetection={closestCorners}
             modifiers={[restrictToVerticalAxis]}>
                 <SortableContext items={cardData.map(card => card.id)} strategy={verticalListSortingStrategy}>
-                {[...cardData].map(card => (
+                {cardData.map(card => (
                     <CardWidget key={card.id} card={card} onUpdate={updateCardField} onDelete={deleteCardWidget}/>
             ))}
             </SortableContext>

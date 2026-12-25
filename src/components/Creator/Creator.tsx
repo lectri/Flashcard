@@ -116,15 +116,16 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
             return;
         }
 
+        const newSet = {
+            id: -1, // Placeholder id
+            title: title,
+            description: description,
+            cards: cardData,
+        }
+
         // Create entry in sets list
         if (currentSetId == null) {
-
-            const newSet = {
-                id: nextId,
-                title: title,
-                description: description,
-                cards: cardData,
-            }
+            newSet.id = nextId;
 
             setNextId(prevId => prevId + 1);
             setCurrentSetId(nextId);
@@ -135,12 +136,7 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
 
         // Update entry in sets list
         else {
-            const newSet = {
-                id: currentSetId,
-                title: title,
-                description: description,
-                cards: cardData,
-            }
+            newSet.id = currentSetId;
 
             setSetsList(prev => prev.map(item => item.id === currentSetId ? newSet : item));
             afterSave(currentSetId);

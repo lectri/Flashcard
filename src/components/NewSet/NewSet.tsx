@@ -2,7 +2,7 @@ import Button from '../Button/Button';
 import Styles from './newset.module.css';
 import ButtonStyles from '../Button/newset.module.css';
 
-const NewFlashcardSet = ({onCreateSet}: {onCreateSet: () => void}) => {
+const NewSet = ({onCreateSet}: {onCreateSet: () => void}) => {
     return (
         <>
         <div className={Styles['new-set']}>
@@ -15,4 +15,4 @@ const NewFlashcardSet = ({onCreateSet}: {onCreateSet: () => void}) => {
     )
 }
 
-export default NewFlashcardSet;
+export default NewSet;

@@ -1,6 +1,6 @@
 import Styles from './setpreview.module.css';
 
-const FlashcardSetPreview = () => {
+const SetPreview = () => {
     return (
         <>
         <div className={Styles['set-preview']}>
@@ -12,4 +12,4 @@ const FlashcardSetPreview = () => {
     );
 }
 
-export default FlashcardSetPreview;
+export default SetPreview;

@@ -10,11 +10,11 @@ import { closestCorners, DndContext, KeyboardSensor, PointerSensor,
     TouchSensor, useSensor, useSensors, type DragEndEvent, type UniqueIdentifier } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 
-type FlashcardCreatorProps = {
+type CreatorProps = {
     givenId?: number
 }
 
-const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
+const Creator = ({ givenId } : CreatorProps) => {
     const [currentCardId, setCurrentCardId] = useState(3);
     const [cardData, setCardData] = useState<CardData[]>([
         {id: 1, title: '', definition: '', index: 1},
@@ -190,4 +190,4 @@ const FlashcardCreator = ({ givenId } : FlashcardCreatorProps) => {
     );
 }
 
-export default FlashcardCreator;
+export default Creator;

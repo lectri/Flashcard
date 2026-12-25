@@ -116,11 +116,14 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
             return;
         }
 
+        const validCards = cardData.filter(item => item.title.trim() && item.definition.trim())
+            .map((item, i) => ({...item, index: i + 1}));
+
         const newSet = {
             id: -1, // Placeholder id
             title: title,
             description: description,
-            cards: cardData,
+            cards: validCards,
         }
 
         // Create entry in sets list
@@ -128,18 +131,18 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
             newSet.id = nextId;
 
             setNextId(prevId => prevId + 1);
-            setCurrentSetId(nextId);
+            setCurrentSetId(newSet.id);
             setSetsList(prev => [...prev, newSet]);
 
-            afterSave(nextId);
+            afterSave(newSet.id);
         }
 
         // Update entry in sets list
         else {
             newSet.id = currentSetId;
 
-            setSetsList(prev => prev.map(item => item.id === currentSetId ? newSet : item));
-            afterSave(currentSetId);
+            setSetsList(prev => prev.map(item => item.id === newSet.id ? newSet : item));
+            afterSave(newSet.id);
         }
 
         window.alert('Saved successfully.');

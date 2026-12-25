@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { act, useState } from "react";
 import NavBar from "../NavBar/NavBar";
 import Home from "../Home/Home";
 import Creator from "../Creator/Creator";
@@ -11,6 +11,8 @@ const PageManager = () => {
     type View = "home" | "creator" | "viewer";
     const [view, setView] = useState<View>("home");
 
+    const [activeSetId, setActiveSetId] = useState<number | undefined>(undefined);
+
     return (
     <> 
     <SetsProvider>
@@ -21,7 +23,14 @@ const PageManager = () => {
 
         {/* Flashcard Creator */}
         {view === "creator" && 
-            <Creator afterSave={() => setView("viewer")}/>
+            <Creator 
+            key={activeSetId ?? "new"} 
+            givenId={activeSetId}
+            afterSave={(savedId) => { 
+                setActiveSetId(savedId);
+                setView("viewer");
+            }}
+            />
         }
 
         {/* Flashcard Set Viewer */}

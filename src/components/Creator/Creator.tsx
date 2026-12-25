@@ -127,14 +127,16 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
         }
 
         // Create entry in sets list
-        if (currentSetId == null) {
-            newSet.id = nextId;
+        if (currentSetId == null) {        
+            const maxId = setsList.reduce((max, set) => Math.max(max, set.id), 0);
+            const savedId = Math.max(nextId, maxId + 1);
+            newSet.id = savedId;
 
-            setNextId(prevId => prevId + 1);
-            setCurrentSetId(newSet.id);
+            setNextId(savedId + 1);
+            setCurrentSetId(savedId);
             setSetsList(prev => [...prev, newSet]);
 
-            afterSave(newSet.id);
+            afterSave(savedId);
         }
 
         // Update entry in sets list

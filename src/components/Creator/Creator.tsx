@@ -3,11 +3,10 @@ import Styles from "./Creator.module.css";
 import ButtonStyles from "../Button/creator.module.css";
 import CardWidget from "../CardWidget/CardWidget";
 import { SetsContext, type CardData } from "../../context/SetsContext";
-import { useEffect, useRef, useState } from "react";
-import { useContext } from "react";
+import { useEffect, useRef, useState, useContext } from "react";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { closestCorners, DndContext, KeyboardSensor, PointerSensor, 
-    TouchSensor, useSensor, useSensors, type DragEndEvent, type UniqueIdentifier } from "@dnd-kit/core";
+    TouchSensor, useSensor, useSensors, type DragEndEvent  } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 
 type CreatorProps = {
@@ -69,9 +68,6 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
         hydratedIdRef.current = givenId;
 
     }, [givenId, setsList]);
-
-    console.log(setsList);
-    console.log(nextId);
     
     const createCardWidget = () =>  {
         const nextId = nextCardIdRef.current;

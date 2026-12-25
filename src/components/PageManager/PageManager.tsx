@@ -1,4 +1,4 @@
-import { act, useState } from "react";
+import { useState } from "react";
 import NavBar from "../NavBar/NavBar";
 import Home from "../Home/Home";
 import Creator from "../Creator/Creator";

@@ -97,8 +97,6 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
             window.alert('You need at least one card in your set.');
         }
     }
-
-    const getCardPos = (id: UniqueIdentifier) => cardData.findIndex(card => card.id === id);
     
     const handleDragEnd = (event: DragEndEvent) => {
         const {active, over} = event;
@@ -107,11 +105,14 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
         if (over == null || active.id == over.id) return;
         
         setCardData(cards => {
-            const originalPos = getCardPos(active.id);
-            const newPos = getCardPos(over.id);
+            const originalPos = cards.findIndex(card => card.id === active.id);
+            const newPos = cards.findIndex(card => card.id === over.id);
+
+            if (originalPos == -1 || newPos == -1) return cards;
+
             const swappedCards = arrayMove(cards, originalPos, newPos);
 
-            return swappedCards.map((card, i) => ({...card, index: i + 1}));
+            return swappedCards.map((card, i) => ({ ...card, index: i + 1 }));
         })
     }
 

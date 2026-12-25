@@ -11,10 +11,11 @@ import { closestCorners, DndContext, KeyboardSensor, PointerSensor,
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 
 type CreatorProps = {
-    givenId?: number
+    givenId?: number,
+    afterSave: (setId: number) => void
 }
 
-const Creator = ({ givenId } : CreatorProps) => {
+const Creator = ({ givenId, afterSave } : CreatorProps) => {
     const [currentCardId, setCurrentCardId] = useState(3);
     const [cardData, setCardData] = useState<CardData[]>([
         {id: 1, title: '', definition: '', index: 1},
@@ -128,6 +129,8 @@ const Creator = ({ givenId } : CreatorProps) => {
             setNextId(prevId => prevId + 1);
             setCurrentSetId(nextId);
             setSetsList(prev => [...prev, newSet]);
+
+            afterSave(nextId);
         }
 
         // Update entry in sets list
@@ -140,8 +143,8 @@ const Creator = ({ givenId } : CreatorProps) => {
             }
 
             setSetsList(prev => prev.map(item => item.id === currentSetId ? newSet : item));
+            afterSave(currentSetId);
         }
-
 
         window.alert('Saved successfully.');
     }

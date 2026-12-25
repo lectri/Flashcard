@@ -3,7 +3,7 @@ import Styles from "./Creator.module.css";
 import ButtonStyles from "../Button/creator.module.css";
 import CardWidget from "../CardWidget/CardWidget";
 import { SetsContext, type CardData } from "../../context/SetsContext";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useContext } from "react";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { closestCorners, DndContext, KeyboardSensor, PointerSensor, 
@@ -28,8 +28,27 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
     const { setsList, setSetsList, nextId, setNextId } = useContext(SetsContext);
     const [currentSetId, setCurrentSetId] = useState<number | null>(givenId ?? null);
 
+    const hydratedIdRef = useRef<number | null>(null);
+
     useEffect(() => {
-        if (givenId === undefined) return;
+        if (givenId === undefined) {
+            if (hydratedIdRef.current !== null) {
+                setTitle('');
+                setDescription('');
+                setCardData([
+                    {id: 1, title: '', definition: '', index: 1},
+                    {id: 2, title: '', definition: '', index: 2},
+                ]);
+
+                setCurrentCardId(3);
+                setCurrentSetId(null);
+                hydratedIdRef.current = null;
+            }
+            return;
+        }
+
+        // Set has been hydrated already
+        if (hydratedIdRef.current === givenId) return;
 
         const existingSet = setsList.find(set => set.id === givenId);
         if (!existingSet) {
@@ -47,9 +66,9 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
             (max, card) => Math.max(max, card.id), 0);
 
         setCurrentCardId (maxCardId + 1);
+        hydratedIdRef.current = givenId;
 
-
-    }, [givenId, setsList])
+    }, [givenId, setsList]);
 
     console.log(setsList);
     console.log(nextId);

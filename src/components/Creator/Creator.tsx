@@ -16,7 +16,7 @@ type CreatorProps = {
 }
 
 const Creator = ({ givenId, afterSave } : CreatorProps) => {
-    const [currentCardId, setCurrentCardId] = useState(3);
+    const nextCardIdRef = useRef(3);
     const [cardData, setCardData] = useState<CardData[]>([
         {id: 1, title: '', definition: '', index: 1},
         {id: 2, title: '', definition: '', index: 2},
@@ -40,7 +40,7 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
                     {id: 2, title: '', definition: '', index: 2},
                 ]);
 
-                setCurrentCardId(3);
+                nextCardIdRef.current = 3;
                 setCurrentSetId(null);
                 hydratedIdRef.current = null;
             }
@@ -65,7 +65,7 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
         const maxCardId = existingSet.cards.reduce(
             (max, card) => Math.max(max, card.id), 0);
 
-        setCurrentCardId (maxCardId + 1);
+        nextCardIdRef.current = Math.max(nextCardIdRef.current, maxCardId + 1);
         hydratedIdRef.current = givenId;
 
     }, [givenId, setsList]);
@@ -74,10 +74,18 @@ const Creator = ({ givenId, afterSave } : CreatorProps) => {
     console.log(nextId);
     
     const createCardWidget = () =>  {
-        setCurrentCardId (currentCardId => currentCardId + 1);
+        const nextId = nextCardIdRef.current;
+        nextCardIdRef.current += 1;
 
-        let newCard = {id: currentCardId, title: '', definition: '', index: cardData.length + 1};
-        setCardData([...cardData, newCard]);
+        setCardData(prevCards => [
+            ...prevCards,
+            {
+                id: nextId,
+                title: '',
+                definition: '',
+                index: prevCards.length + 1,
+            }
+        ]);
     }
     
     const deleteCardWidget = (card_id: number) => {

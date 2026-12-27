@@ -69,3 +69,9 @@
 .drag-handle:hover {
    cursor: grab;
 }
+
+@media (min-width: 1024px) {
+    .card-widget {
+        max-width: 840px;
+    }
+}

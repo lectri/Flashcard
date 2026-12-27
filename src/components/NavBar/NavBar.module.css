@@ -31,3 +31,10 @@
 
     letter-spacing: normal;
 }
+
+@media (min-width: 1024px) {
+    .navbar {
+        justify-content: left;
+        margin: 5px 0px 0px 5px;
+    }
+}

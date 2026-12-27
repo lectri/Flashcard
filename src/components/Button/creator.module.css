@@ -29,6 +29,17 @@
     cursor: pointer;
 }
 
+@media (min-width: 768px) {
+    .button-row {
+        padding: 36px 0;
+        width: 360px;
+    }
+
+    .button-row button {
+        max-width: 240px;
+    }
+}
+
 
 @media (min-width: 1024px) {
     .button-row {

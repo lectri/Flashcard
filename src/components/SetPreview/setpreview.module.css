@@ -1,10 +1,8 @@
 .set-preview {
     padding: 10px 0;
     text-align: center;
-
     margin: 15px auto;
-    width: 65%;
-    max-width: 800px;
+    width: 75%;
     min-width: none;
     background-color: var(--secondary-color);
 
@@ -13,11 +11,26 @@
 
 .set-preview h2 {
     margin-top: 1em;
-    font-size: 1em;
+    font-size: .75em;
 }
 
 .set-preview p {
-    font-size: 0.65em;
+    font-size: 0.45em;
     font-weight: bolder;
     color: var(--text-description-color);
+}
+
+@media (min-width: 1024px) {
+    .set-preview {
+        width: 65%;
+        max-width: 800px;
+    }
+
+    .set-preview h2 {
+        font-size: 1em;
+    }
+
+    .set-preview p {
+        font-size: 0.65em;
+    }
 }

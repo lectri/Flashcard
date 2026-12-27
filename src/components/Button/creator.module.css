@@ -18,7 +18,7 @@
 .button-row {
     display: flex;
     flex-direction: row;
-    width: 400px;
+    width: 75%;
     padding: 50px;
     margin: 0;
     justify-content: center;

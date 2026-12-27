@@ -1,8 +1,9 @@
 .creator {
     display: flex;
-    justify-content: center;
     align-items: center;
     flex-direction: column;
+    padding: 0 12px;
+    width: 90%;
 }
 
 .title-desc  {
@@ -13,7 +14,6 @@
     border: 1px solid var(--secondary-color);
     resize: none;
     overflow: visible;
-    field-sizing: content;
     font-size: 0.75em;
     font-family: var(--large-font-family);
     display: inherit;
@@ -28,24 +28,24 @@
 }
 
 .cards {
-    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 95%;
 }
 
 .title-desc-container {
-    display: inherit;
-    justify-content: inherit;
-    align-items: inherit;
-    flex-direction: inherit;
-    background-color: var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+    width: 90%;
     border-radius: 15px;
-    min-width: 480px;
-    max-width: 600px;
+    padding: 12px;
+    background-color: var(--secondary-color);
 }
 
 .title-desc-container p {
     text-align: left;
     justify-content: left;
-
     margin: 10px 0 6px 0;
     color: white;
     font-size: 0.75em;

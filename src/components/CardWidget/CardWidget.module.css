@@ -1,16 +1,12 @@
 .card-widget {
-    width: 900px;
+    width: 95%;
     margin: auto;
     margin-bottom: 10px;
     background-color: var(--card-color);
     padding: 0.5em;
     border-radius: 5px;
-
     font-size: 0.5em;
-
     touch-action: none;
-
-
 }
 
 .card-widget textarea {
@@ -26,7 +22,7 @@
     resize: none;
     overflow: visible;
     field-sizing: content;
-    width: 98%;
+    width: 95%;
 
     font-size: 1.25em;
     transition: border-bottom-color 0.25s ease-in;

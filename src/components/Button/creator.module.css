@@ -10,6 +10,7 @@
 
     width: inherit;
     height: 50px;
+    max-width: 300px;
 
     margin: auto 10px auto 10px;
 }

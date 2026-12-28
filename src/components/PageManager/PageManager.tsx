@@ -34,7 +34,7 @@ const PageManager = () => {
         }
 
         {/* Flashcard Set Viewer */}
-        {view === "viewer" && <Viewer/>}
+        {view === "viewer" && <Viewer setId={activeSetId}/>}
     </SetsProvider>
     </>
     );

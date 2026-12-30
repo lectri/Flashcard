@@ -1,0 +1,64 @@
+.set-info {
+    margin: 0 auto;
+    width: min(80%, 720px);
+    padding: 10px 0 0 10px;
+}
+
+.set-info h1 {
+    font-size: 1.5em;
+}
+
+.set-info p {
+    opacity: 75%;
+    font-size: 0.75em;
+}
+
+.viewer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+}
+
+.flashcard-deck {
+    padding-top: 25px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flashcard-deck button {
+    width: 360px;
+    aspect-ratio: 4 / 3;
+
+    opacity: 90%;
+    font-family: var(--small-font-family);
+    font-size: large;
+}
+
+.card button,
+.card button:hover,
+.card button:focus,
+.card button:focus-visible,
+.card button:active {
+    opacity: 90%;
+}
+
+.card:hover {
+    cursor: pointer;
+}
+
+.card:focus-visible {
+    border: 2px var(--accent2) solid;
+}
+
+@media (min-width: 768px) {
+    .set-info {
+        text-align: center;
+    }
+
+    .set-info p {
+        font-size: 0.65em;
+    }
+}

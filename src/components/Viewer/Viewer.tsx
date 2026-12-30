@@ -39,13 +39,14 @@ const Viewer = ({setId}: ViewerProps) => {
     
     return (
         <>
+        <div className={Styles["viewer"]}>
             <div className={Styles["set-info"]}>
                 <h1>{currSet.title}</h1>
                 {currSet.description && <p>{currSet.description}</p>}
             </div>
 
             <div className={Styles["flashcard-deck"]}>
-                    <button className="card" onClick={handleCardClick} aria-pressed={isFlipped}>
+                    <button type="button" className={Styles["card"]} onClick={handleCardClick} aria-pressed={isFlipped}>
                         <span>{isFlipped ? currCard.definition : currCard.title}</span>
                     </button>
 
@@ -53,6 +54,7 @@ const Viewer = ({setId}: ViewerProps) => {
 
                 </div>
             </div>
+        </div>
         </>
     );
 }

@@ -28,7 +28,13 @@
     align-items: center;
 }
 
-.flashcard-deck button {
+.flashcard-deck p {
+    margin: 0 10px 0 10px;
+    font-size: 0.75em;
+    display: inline-block;
+}
+
+.card {
     width: 360px;
     aspect-ratio: 4 / 3;
 
@@ -51,6 +57,29 @@
 
 .card:focus-visible {
     border: 2px var(--accent2) solid;
+}
+
+.button-row {
+    margin-top: 40px;
+}
+
+.button-row button {
+    margin: 0 5px 0 5px;
+    aspect-ratio: 1 / 1;
+    width: 50px;
+    background-color: var(--secondary-color);
+    border: white 2px solid;
+    border-radius: 100%;
+}
+
+.button-row svg {
+    color: white;
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.button-row button:hover {
+    cursor: pointer;
 }
 
 @media (min-width: 768px) {

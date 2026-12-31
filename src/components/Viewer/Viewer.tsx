@@ -1,6 +1,8 @@
 import { useContext, useState } from "react";
 import { SetsContext } from "../../context/SetsContext";
 import Styles from "./Viewer.module.css";
+import { ArrowBack } from "@nine-thirty-five/material-symbols-react/outlined";
+import { ArrowForward } from "@nine-thirty-five/material-symbols-react/outlined";
 
 type ViewerProps = {
     setId: number | undefined,
@@ -18,6 +20,7 @@ const Viewer = ({setId}: ViewerProps) => {
     }
 
     const currSet = setsList.find(mySet => mySet.id === setId);
+    
 
     if (!currSet) {
         return (
@@ -25,7 +28,9 @@ const Viewer = ({setId}: ViewerProps) => {
         );
     }
 
-    if (currSet.cards.length === 0) {
+    const currSetLength = currSet.cards.length;
+
+    if (currSetLength === 0) {
         return (
             <p>There are currently no cards in this set.</p>
         );
@@ -35,6 +40,16 @@ const Viewer = ({setId}: ViewerProps) => {
 
     const handleCardClick = () => {
         setIsFlipped(prev => !prev);
+    }
+
+    const handleGoLeft = () => {
+        setCurrIndex(prev => Math.max(0, prev - 1));
+        setIsFlipped(false);
+    }
+
+    const handleGoRight = () => {
+        setCurrIndex(prev => Math.min(currSetLength - 1, prev + 1));
+        setIsFlipped(false);
     }
     
     return (
@@ -51,8 +66,20 @@ const Viewer = ({setId}: ViewerProps) => {
                     </button>
 
                 <div className={Styles["button-row"]}>
+                    <button type="button" onClick={handleGoLeft} 
+                    aria-label="Previous card" aria-hidden="true">
+                        <ArrowBack aria-hidden="true"/>
+                    </button>   
 
-                </div>
+                    <p>{currIndex + 1} / {currSetLength}</p>
+                    
+                    <button type="button" onClick={handleGoRight} 
+                    aria-label="Next Card" aria-hidden="true">
+                        <ArrowForward aria-hidden="true"/>
+                    </button>
+                </div> 
+
+
             </div>
         </div>
         </>

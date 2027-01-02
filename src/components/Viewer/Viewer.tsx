@@ -134,9 +134,3 @@ const Viewer = ({setId}: ViewerProps) => {
 }
 
 export default Viewer;
-
-// On mobile: Give anything that's not flashcard navigation its own line
-
-// On Desktop:
-// Give the shuffle button its own class (?)
-// Make the shuffle button align to the right of the button-row

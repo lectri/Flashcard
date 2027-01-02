@@ -99,19 +99,20 @@ const Viewer = ({setId}: ViewerProps) => {
                     </button>
 
                 <div className={Styles["button-row"]}>
-                    <button type="button" onClick={handleGoLeft} 
-                    aria-label="Previous card" aria-hidden="true">
-                        <ArrowBack aria-hidden="true"/>
-                    </button>   
+                    <div className={Styles["card-nav"]}>
+                        <button type="button" onClick={handleGoLeft} 
+                        aria-label="Previous card" aria-hidden="true">
+                            <ArrowBack aria-hidden="true"/>
+                        </button>   
 
-                    <p>{currIndex + 1} / {currSetLength}</p>
-                    
-                    <button type="button" onClick={handleGoRight} 
-                    aria-label="Next Card" aria-hidden="true">
-                        <ArrowForward aria-hidden="true"/>
-                    </button>
-
-                    <button type="button" onClick={handleShuffle}
+                        <p>{currIndex + 1} / {currSetLength}</p>
+                        
+                        <button type="button" onClick={handleGoRight} 
+                        aria-label="Next Card" aria-hidden="true">
+                            <ArrowForward aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <button className={Styles["shuffle"]} type="button" onClick={handleShuffle}
                     aria-label={isShuffled ? "Unshuffle cards" : "Shuffle cards"}
                     aria-hidden="true"
                     aria-pressed={isShuffled}
@@ -128,3 +129,9 @@ const Viewer = ({setId}: ViewerProps) => {
 }
 
 export default Viewer;
+
+// On mobile: Give anything that's not flashcard navigation its own line
+
+// On Desktop:
+// Give the shuffle button its own class (?)
+// Make the shuffle button align to the right of the button-row

@@ -84,6 +84,14 @@
     cursor: pointer;
 }
 
+.card-nav p {
+    margin: 0;
+    min-width: 5.5ch;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
 .deck-actions {
     display: flex;
     align-items: center;
@@ -139,7 +147,7 @@
         grid-column: 3;
         justify-self: end;
     }
-    
+
     .button-row button {
         margin: 0;
     }

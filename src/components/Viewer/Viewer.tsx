@@ -99,6 +99,7 @@ const Viewer = ({setId}: ViewerProps) => {
                     </button>
 
                 <div className={Styles["button-row"]}>
+                    <div className={Styles["row-spacer"]} aria-hidden="true"/>
                     <div className={Styles["card-nav"]}>
                         <button type="button" onClick={handleGoLeft} 
                         aria-label="Previous card" aria-hidden="true">
@@ -112,13 +113,17 @@ const Viewer = ({setId}: ViewerProps) => {
                             <ArrowForward aria-hidden="true"/>
                         </button>
                     </div>
-                    <button className={Styles["shuffle"]} type="button" onClick={handleShuffle}
-                    aria-label={isShuffled ? "Unshuffle cards" : "Shuffle cards"}
-                    aria-hidden="true"
-                    aria-pressed={isShuffled}
-                    >
-                        <Shuffle aria-hidden="true"/>
-                    </button>
+
+                    <div className={Styles["deck-actions"]}>
+                        <button className={Styles["shuffle"]} type="button" onClick={handleShuffle}
+                        aria-label={isShuffled ? "Unshuffle cards" : "Shuffle cards"}
+                        aria-hidden="true"
+                        aria-pressed={isShuffled}
+                        >
+                            <Shuffle aria-hidden="true"/>
+                        </button>
+                    </div>
+
                 </div> 
 
 
